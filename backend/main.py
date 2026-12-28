@@ -40,7 +40,7 @@ client = genai.Client(
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 # MCP Configuration
-MCP_SERVER_URL = "http://127.0.0.1:8000/mcp"
+MCP_SERVER_URL = "https://twiggy-genie-mcp-npxh.onrender.com/mcp"
 
 USER_TOKENS = {
     "user1": "twiggy-user1-demo-token",
