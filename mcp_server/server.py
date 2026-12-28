@@ -1,9 +1,12 @@
 import requests
-
+import os
 from mcp.server.fastmcp import FastMCP
 from auth import authenticate
 
-BACKEND = "http://127.0.0.1:8002"
+BACKEND = os.getenv(
+    "BACKEND_URL",
+    "http://127.0.0.1:8002"
+)
 
 mcp = FastMCP("Twiggy Genie")
 
@@ -157,4 +160,9 @@ def cancel_order(token: str, order_id: str):
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    import os
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 8000))
+    )
