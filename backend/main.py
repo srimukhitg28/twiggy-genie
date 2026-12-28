@@ -409,7 +409,6 @@ async def get_mcp_tool_declarations():
     async with streamable_http_client(MCP_SERVER_URL) as (
         read_stream,
         write_stream,
-        _
     ):
         async with ClientSession(read_stream, write_stream) as session:
 
@@ -462,7 +461,7 @@ async def execute_mcp_tool(tool_name, arguments, user_id):
     async with streamable_http_client(MCP_SERVER_URL) as (
         read_stream,
         write_stream,
-        _
+        
     ):
         async with ClientSession(read_stream, write_stream) as session:
 
