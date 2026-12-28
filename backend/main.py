@@ -11,7 +11,7 @@ from google import genai
 from dotenv import load_dotenv
 import asyncio
 from mcp import ClientSession
-from mcp.client.streamable_http import streamablehttp_client
+from mcp.client.streamable_http import streamable_http_client
 from google.genai import types
 
 app = FastAPI(
@@ -405,7 +405,7 @@ def cancel_order(order_id: str):
 
 async def get_mcp_tool_declarations():
 
-    async with streamablehttp_client(MCP_SERVER_URL) as (
+    async with streamable_http_client(MCP_SERVER_URL) as (
         read_stream,
         write_stream,
         _
@@ -458,7 +458,7 @@ async def execute_mcp_tool(tool_name, arguments, user_id):
     arguments = dict(arguments)
     arguments["token"] = token
 
-    async with streamablehttp_client(MCP_SERVER_URL) as (
+    async with streamable_http_client(MCP_SERVER_URL) as (
         read_stream,
         write_stream,
         _
