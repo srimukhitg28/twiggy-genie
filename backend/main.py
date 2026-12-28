@@ -472,7 +472,7 @@ async def execute_mcp_tool(tool_name, arguments, user_id):
                 arguments=arguments
             )
 
-            if result.isError:
+            if getattr(result, "isError", False):
                 raise RuntimeError(
                     f"MCP tool failed: {tool_name}"
                 )
