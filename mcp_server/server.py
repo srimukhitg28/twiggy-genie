@@ -8,7 +8,11 @@ BACKEND = os.getenv(
     "http://127.0.0.1:8002"
 )
 
-mcp = FastMCP("Twiggy Genie")
+mcp = FastMCP(
+    "Twiggy Genie",
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", 8000))
+)
 
 
 def api_get(path, params=None):
@@ -160,9 +164,4 @@ def cancel_order(token: str, order_id: str):
 
 
 if __name__ == "__main__":
-    import os
-    mcp.run(
-        transport="streamable-http",
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 8000))
-    )
+    mcp.run(transport="streamable-http")
