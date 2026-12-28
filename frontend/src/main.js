@@ -1,6 +1,6 @@
 import './style.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8002/restaurants';
+const API_URL = 'https://twiggy-genie-bfza.onrender.com/restaurants';
 
 const photo = (id, width = 900) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
@@ -407,7 +407,7 @@ chatForm.addEventListener('submit', async (event) => {
   scrollChatToBottom();
 
   try {
-    const response = await fetch('http://127.0.0.1:8002/chat', {
+    const response = await fetch('https://twiggy-genie-bfza.onrender.com/chat', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
